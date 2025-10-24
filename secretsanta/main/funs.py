@@ -63,44 +63,6 @@ def make_santa_dict(dictionary: Dict[str, str], seed: Optional[int] = None,
     if len(dictionary) <= 3:
         logger.warning("Too few people, assignment will be deterministic")
 
-    # "dict"s are always unordered, therefore iterating through them has unpredictable order
-    for name in dictionary:
-        # print(dictionary.get(name))
-        if verbose:
-            logger.info(str(name))
-        pick = names.copy()
-        if len(pick) == 1:
-            # if this is the last person in the list, we only have one choice left
-            picked = pick[0]
-            # we check if the last person was the last available choice and if so, swap the last 2 entries
-            if picked == name:
-                swapname2 = picked
-                tmp = senddict[swapname1]
-                senddict[swapname1] = dictionary[picked]
-                senddict[swapname2] = tmp
-            else:
-                senddict[name] = dictionary[picked]
-        else:
-            # if only 2 choices are left we keep track of the name, in case the last e-mail left is the last
-            # participant's
-            if len(pick) == 2:
-                swapname1 = name
-            # try:
-            #     pick.remove(name)
-            # except ValueError:
-            #     pass
-            # the above try-except is equivalent to:
-            with suppress(ValueError):
-                # A person shouldn't be their own secret santa, so we remove them as a possible pick
-                pick.remove(name)
-            # randomly pick a participant
-            picked = np.random.choice(pick, 1)[0]
-            if verbose:
-                logger.info(str(picked))
-            # set `name`'s value in the result to the picked participant's e-mail.
-            senddict[name] = dictionary[picked]
-            names.remove(picked)
-
     return senddict
 
 
