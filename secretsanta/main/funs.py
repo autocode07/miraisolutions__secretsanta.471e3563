@@ -85,14 +85,6 @@ def make_santa_dict(dictionary: Dict[str, str], seed: Optional[int] = None,
             # participant's
             if len(pick) == 2:
                 swapname1 = name
-            # try:
-            #     pick.remove(name)
-            # except ValueError:
-            #     pass
-            # the above try-except is equivalent to:
-            with suppress(ValueError):
-                # A person shouldn't be their own secret santa, so we remove them as a possible pick
-                pick.remove(name)
             # randomly pick a participant
             picked = np.random.choice(pick, 1)[0]
             if verbose:
